@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scroll-Triggered Animations — Krishna Kumar P V</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    /* ==============================
+       CSS VARIABLES & RESET
+       ============================== */
+    :root {
+      --bg:         #0a0a07;
+      --bg-card:    rgba(200, 180, 140, 0.04);
+      --border:     rgba(200, 180, 140, 0.10);
+      --gold:       #c9a84c;
+      --gold-dim:   #8b6914;
+      --burgundy:   #8b2d2d;
+      --forest:     #2d5a3d;
+      --ivory:      #f0ead6;
+      --tan:        #a89f8a;
+      --muted:      #6b6352;
+      --gradient:   linear-gradient(135deg, #c9a84c, #8b6914);
+      --font-sans:  'Inter', system-ui, sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --ease:       cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ivory);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: rgba(201, 168, 76, 0.3);
+      color: #fff;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a   { color: var(--gold); text-decoration: none; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(201, 168, 76, 0.3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(201, 168, 76, 0.5); }
+
+    /* ==============================
+       HERO / INTRO
+       ============================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 100px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .hero-label {
+      font-size: 0.75rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      max-width: 520px;
+      color: var(--tan);
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+    }
+
+    .scroll-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .scroll-hint i { font-size: 1.2rem; color: var(--gold); }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ==============================
+       SCROLL SECTION LAYOUT
+       ============================== */
+    .scroll-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 0;
+      overflow: hidden;            /* clip off-screen blocks */
+      position: relative;
+    }
+
+    .scroll-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    .scroll-section:nth-child(even) {
+      background: rgba(200, 180, 140, 0.015);
+    }
+
+    .scroll-inner {
+      display: flex;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 40px;
+      gap: 60px;
+      align-items: center;
+    }
+
+    /* ---------- Left & Right Blocks ---------- */
+    .block-left,
+    .block-right {
+      flex: 1;
+      min-width: 0;                /* flex overflow fix */
+      transition: transform 0.9s var(--ease), opacity 0.9s var(--ease);
+      will-change: transform, opacity;
+    }
+
+    /* ---- Initial off-screen state ---- */
+    .block-left {
+      transform: translateX(-110%);
+      opacity: 0;
+    }
+
+    .block-right {
+      transform: translateX(110%);
+      opacity: 0;
+    }
+
+    /* ---- Active state: in viewport ---- */
+    .scroll-section.in-view .block-left {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .scroll-section.in-view .block-right {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    /* ==============================
+       CONTENT CARDS
+       ============================== */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      border-color: rgba(201, 168, 76, 0.22);
+      box-shadow: 0 0 40px rgba(201, 168, 76, 0.08);
+    }
+
+    .card-label {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .card p {
+      color: var(--tan);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .card ul li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--tan);
+    }
+
+    .card ul li i {
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      background: rgba(201, 168, 76, 0.07);
+      border: 1px solid rgba(201, 168, 76, 0.18);
+      color: var(--tan);
+    }
+
+    /* ---------- Image card ---------- */
+    .img-card {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .img-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .img-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .img-card .img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(10,10,7,0.85) 100%);
+      pointer-events: none;
+    }
+
+    .img-card .img-caption {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      right: 24px;
+    }
+
+    .img-caption h3 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+    }
+
+    .img-caption span {
+      font-size: 0.82rem;
+      color: var(--tan);
+    }
+
+    /* ---------- Stat grid ---------- */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 8px;
+    }
+
+    .stat-box {
+      background: rgba(201, 168, 76, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      transition: border-color 0.3s;
+    }
+
+    .stat-box:hover {
+      border-color: rgba(201, 168, 76, 0.25);
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* ---------- Quote block ---------- */
+    .quote-block {
+      padding: 48px;
+      text-align: center;
+    }
+
+    .quote-block .quote-icon {
+      font-size: 2.5rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+
+    .quote-block blockquote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--ivory);
+      margin-bottom: 16px;
+    }
+
+    .quote-block cite {
+      font-style: normal;
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+
+    /* ---------- Timeline ---------- */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 8px;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--gold), var(--border));
+      border-radius: 1px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(201, 168, 76, 0.4);
+    }
+
+    .timeline-item h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .timeline-item span {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .timeline-item p {
+      font-size: 0.9rem;
+      color: var(--tan);
+      margin-top: 6px;
+    }
+
+    /* ==============================
+       BACK-TO-TOP LINK / FOOTER
+       ============================== */
+    .page-footer {
+      text-align: center;
+      padding: 60px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .page-footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border: 1px solid var(--gold);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--gold);
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .page-footer a:hover {
+      background: rgba(201, 168, 76, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .page-footer p {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ==============================
+       RESPONSIVE
+       ============================== */
+    @media (max-width: 768px) {
+      .scroll-inner {
+        flex-direction: column;
+        gap: 32px;
+        padding: 0 20px;
+      }
+
+      /* On mobile, animate vertically instead */
+      .block-left {
+        transform: translateX(-60%);
+        opacity: 0;
+      }
+
+      .block-right {
+        transform: translateX(60%);
+        opacity: 0;
+      }
+
+      .scroll-section.in-view .block-left,
+      .scroll-section.in-view .block-right {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      .scroll-section {
+        min-height: auto;
+        padding: 60px 0;
+      }
+
+      .card { padding: 28px; }
+      .stat-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .quote-block { padding: 28px; }
+    }
+
+    @media (max-width: 480px) {
+      .stat-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="hero-label">Scroll-Triggered Animations</div>
+    <h1>Crafted with<br>Precision</h1>
+    <p>Scroll down to watch each section slide into view with cinematic precision — powered by Intersection Observer.</p>
+    <div class="scroll-hint">
+      <span>Scroll Down</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 1 — About ========== -->
+  <section class="scroll-section">
+    <div class="scroll-inner">
+      <div class="block-left">
+        <div class="img-card" style="height: 420px;">
+          <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80" alt="Developer workspace" />
+          <div class="img-overlay"></div>
+          <div class="img-caption">
+            <h3>The Workspace</h3>
+            <span>Where ideas become reality</span>
+          </div>
+        </div>
+      </div>
+      <div class="block-right">
+        <div class="card">
+          <div class="card-label">01 — About</div>
+          <h2>Building at the Intersection of Technology &amp; Finance</h2>
+          <p>A Computer Science Engineering student driven by the pursuit of creating intelligent systems that merge artificial intelligence with financial markets.</p>
+          <p>Every line of code is a step toward building companies that push the boundaries of what's possible.</p>
+          <div class="tag-row">
+            <span class="tag">AI / ML</span>
+            <span class="tag">FinTech</span>
+            <span class="tag">Automation</span>
+            <span class="tag">Trading Systems</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 2 — Stats ========== -->
+  <section class="scroll-section">
+    <div class="scroll-inner">
+      <div class="block-left">
+        <div class="card">
+          <div class="card-label">02 — By the Numbers</div>
+          <h2>Measurable Progress</h2>
+          <p>Consistent growth through disciplined learning, building, and shipping projects across multiple domains.</p>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-num">10+</div>
+              <div class="stat-label">Projects</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">4</div>
+              <div class="stat-label">Languages</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">5+</div>
+              <div class="stat-label">Hackathons</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">3</div>
+              <div class="stat-label">Domains</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="block-right">
+        <div class="img-card" style="height: 420px;">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="Data analytics dashboard" />
+          <div class="img-overlay"></div>
+          <div class="img-caption">
+            <h3>Data-Driven</h3>
+            <span>Quantitative approach to everything</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 3 — Journey ========== -->
+  <section class="scroll-section">
+    <div class="scroll-inner">
+      <div class="block-left">
+        <div class="img-card" style="height: 420px;">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80" alt="Innovation lab" />
+          <div class="img-overlay"></div>
+          <div class="img-caption">
+            <h3>The Journey</h3>
+            <span>From hackathons to startups</span>
+          </div>
+        </div>
+      </div>
+      <div class="block-right">
+        <div class="card">
+          <div class="card-label">03 — Timeline</div>
+          <h2>Key Milestones</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <h4>Smart AI Classroom System</h4>
+              <span>2025</span>
+              <p>Built an intelligent automation system for classroom power management using AI concepts and sensor arrays.</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Water Quality Monitor</h4>
+              <span>2025</span>
+              <p>Developed a real-time IoT monitoring system for water quality analysis using embedded sensors.</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Hackathon Circuit</h4>
+              <span>2024 — Present</span>
+              <p>Competed at PSG Tech, Kumaraguru, and KPR — building under pressure, shipping under deadlines.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 4 — Skills ========== -->
+  <section class="scroll-section">
+    <div class="scroll-inner">
+      <div class="block-left">
+        <div class="card">
+          <div class="card-label">04 — Capabilities</div>
+          <h2>Technical Arsenal</h2>
+          <p>A versatile skill set spanning systems programming, web development, artificial intelligence, and quantitative finance.</p>
+          <ul>
+            <li><i class="fas fa-check"></i> Python — AI/ML, automation, data pipelines</li>
+            <li><i class="fas fa-check"></i> JavaScript — full-stack web applications</li>
+            <li><i class="fas fa-check"></i> C / Java — systems &amp; enterprise development</li>
+            <li><i class="fas fa-check"></i> IoT — sensor networks &amp; embedded systems</li>
+            <li><i class="fas fa-check"></i> Docker — containerized deployments</li>
+            <li><i class="fas fa-check"></i> Git — version control &amp; collaboration</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag">Python</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">C</span>
+            <span class="tag">Java</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Git</span>
+          </div>
+        </div>
+      </div>
+      <div class="block-right">
+        <div class="img-card" style="height: 460px;">
+          <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80" alt="Code on screen" />
+          <div class="img-overlay"></div>
+          <div class="img-caption">
+            <h3>Clean Code</h3>
+            <span>Precision-engineered solutions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SECTION 5 — Vision ========== -->
+  <section class="scroll-section">
+    <div class="scroll-inner">
+      <div class="block-left">
+        <div class="img-card" style="height: 380px;">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80" alt="Skyscraper" />
+          <div class="img-overlay"></div>
+          <div class="img-caption">
+            <h3>The Vision</h3>
+            <span>Building tomorrow's companies</span>
+          </div>
+        </div>
+      </div>
+      <div class="block-right">
+        <div class="card quote-block">
+          <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+          <blockquote>"Technology and finance will shape the future, and I aim to build at their intersection."</blockquote>
+          <cite>— Krishna Kumar P V</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="page-footer">
+    <a href="#"><i class="fas fa-arrow-up"></i> Back to Top</a>
+    <p>&copy; 2026 Krishna Kumar P V &mdash; Scroll animations powered by Intersection Observer.</p>
+  </footer>
+
+  <!-- ==============================
+       JAVASCRIPT
+       ============================== -->
+  <script>
+    (() => {
+      /* ---- Intersection Observer for scroll sections ---- */
+      const sections = document.querySelectorAll('.scroll-section');
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+            } else {
+              // Reverse animation when section leaves viewport
+              entry.target.classList.remove('in-view');
+            }
+          });
+        },
+        {
+          /* Trigger when 18% of the section is visible */
+          threshold: 0.18,
+          rootMargin: '0px 0px -60px 0px',
+        }
+      );
+
+      sections.forEach((s) => observer.observe(s));
+
+      /* ---- Smooth back-to-top ---- */
+      document.querySelectorAll('a[href="#"]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krishna Kumar P V — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <!-- Particle Canvas -->
+  <canvas id="particles"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">KK<span class="accent">.</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#techstack">Tech Stack</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#focus">Focus</a></li>
+        <li><a href="#github">GitHub</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge animate-in">
+        <span class="badge-dot"></span> Available for opportunities
+      </div>
+      <h1 class="hero-name animate-in delay-1">
+        Krishna Kumar<br /><span class="gradient-text">P V</span>
+      </h1>
+      <div class="hero-roles animate-in delay-2">
+        <span class="role-tag">CS Engineering Student</span>
+        <span class="role-tag">Developer</span>
+        <span class="role-tag">Designer</span>
+        <span class="role-tag">AI Enthusiast</span>
+        <span class="role-tag">Trader</span>
+      </div>
+      <h2 class="hero-headline animate-in delay-3">
+        Building the Future with <span class="gradient-text">AI</span>, <span class="gradient-text">Code</span>, and <span class="gradient-text">Finance</span>
+      </h2>
+      <p class="hero-sub animate-in delay-4">
+        Technology enthusiast exploring Artificial Intelligence, trading systems, and innovative software development.
+      </p>
+      <div class="hero-buttons animate-in delay-5">
+        <a href="#projects" class="btn btn-primary glow-btn">
+          <i class="fas fa-rocket"></i> View Projects
+        </a>
+        <a href="#contact" class="btn btn-secondary">
+          <i class="fas fa-envelope"></i> Contact Me
+        </a>
+        <a href="https://github.com/krishnakumarpalanikumar-dev" target="_blank" class="btn btn-outline">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </div>
+      <div class="hero-scroll animate-in delay-5">
+        <a href="#about" class="scroll-indicator">
+          <span>Scroll</span>
+          <div class="scroll-line"></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title reveal">
+        <span class="section-num">01.</span> About Me
+      </h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm <strong>Krishna Kumar P V</strong>, a Computer Science Engineering student at
+            <strong>M Kumarasamy College of Engineering</strong> located in Karur, Tamil Nadu, India.
+          </p>
+          <p>
+            I'm a tech-driven individual passionate about <span class="highlight">Artificial Intelligence</span>,
+            <span class="highlight">coding and software development</span>,
+            <span class="highlight">trading and financial markets</span>,
+            <span class="highlight">quantitative finance</span>, and
+            <span class="highlight">automation systems</span>.
+          </p>
+          <p>
+            I constantly explore new technologies and tools while building innovative projects.
+            My goal is to become a successful <strong>AI Founder</strong>,
+            <strong>Technology Entrepreneur</strong>, <strong>Professional Trader</strong>, and
+            <strong>Software Developer</strong>.
+          </p>
+        </div>
+        <div class="about-info reveal">
+          <div class="info-card glass-card">
+            <div class="info-item">
+              <i class="fas fa-graduation-cap"></i>
+              <div>
+                <span class="info-label">Education</span>
+                <span class="info-value">B.E. Computer Science Engineering</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-university"></i>
+              <div>
+                <span class="info-label">College</span>
+                <span class="info-value">M Kumarasamy College of Engineering</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <span class="info-label">Location</span>
+                <span class="info-value">Karur, Tamil Nadu, India</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-bullseye"></i>
+              <div>
+                <span class="info-label">Focus</span>
+                <span class="info-value">AI, Trading, FinTech</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS SECTION ===== -->
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section-title reveal">
+        <span class="section-num">02.</span> Skills
+      </h2>
+      <div class="skills-grid">
+        <!-- Programming Languages -->
+        <div class="skill-category glass-card reveal">
+          <div class="skill-cat-icon"><i class="fas fa-code"></i></div>
+          <h3>Programming Languages</h3>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-header">
+                <span>Python</span><span>90%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header">
+                <span>C</span><span>80%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header">
+                <span>Java</span><span>75%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-header">
+                <span>JavaScript</span><span>70%</span>
+              </div>
+              <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+            </div>
+          </div>
+        </div>
+        <!-- Technologies -->
+        <div class="skill-category glass-card reveal">
+          <div class="skill-cat-icon"><i class="fas fa-microchip"></i></div>
+          <h3>Technologies</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Artificial Intelligence</span>
+            <span class="skill-tag">Machine Learning</span>
+            <span class="skill-tag">Web Development</span>
+            <span class="skill-tag">Internet of Things</span>
+          </div>
+        </div>
+        <!-- Tools -->
+        <div class="skill-category glass-card reveal">
+          <div class="skill-cat-icon"><i class="fas fa-tools"></i></div>
+          <h3>Tools</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">GitHub</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">Docker</span>
+          </div>
+        </div>
+        <!-- Domains -->
+        <div class="skill-category glass-card reveal">
+          <div class="skill-cat-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Domains of Interest</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Algorithmic Trading</span>
+            <span class="skill-tag">Quantitative Finance</span>
+            <span class="skill-tag">Artificial Intelligence</span>
+            <span class="skill-tag">FinTech</span>
+            <span class="skill-tag">Automation Systems</span>
+            <span class="skill-tag">Startup Building</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TECH STACK SECTION ===== -->
+  <section class="section" id="techstack">
+    <div class="container">
+      <h2 class="section-title reveal">
+        <span class="section-num">03.</span> Tech Stack
+      </h2>
+      <div class="techstack-grid reveal">
+        <div class="tech-card glass-card">
+          <div class="tech-icon"><i class="fab fa-python"></i></div>
+          <span>Python</span>
+        </div>
+        <div class="tech-card glass-card">
+          <div class="tech-icon"><i class="fas fa-brain"></i></div>
+          <span>AI / ML</span>
+        </div>
+        <div class="tech-card glass-card">
+          <div class="tech-icon"><i class="fab fa-js-square"></i></div>
+          <span>JavaScript</span>
+        </div>
+        <div class="tech-card glass-card">
+          <div class="tech-icon"><i class="fab fa-github"></i></div>
+          <span>GitHub</span>
+        </div>
+        <div class="tech-card glass-card">
+          <div class="tech-icon"><i class="fab fa-docker"></i></div>
+          <span>Docker</span>
+        </div>
+        <div class="tech-card glass-card">
+          <div class="tech-icon"><i class="fas fa-microchip"></i></div>
+          <span>IoT</span>
+        </div>
+        <div class="tech-card glass-card">
+          <div class="tech-icon"><i class="fas fa-globe"></i></div>
+          <span>Web Dev</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS SECTION ===== -->
+  <section class="section" id="projects">
+    <div class="container">
+      <h2 class="section-title reveal">
+        <span class="section-num">04.</span> Projects
+      </h2>
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card glass-card reveal">
+          <div class="project-header">
+            <div class="project-icon"><i class="fas fa-lightbulb"></i></div>
+            <div class="project-links">
+              <a href="#" title="View Code"><i class="fab fa-github"></i></a>
+              <a href="#" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">Smart AI Classroom Management &amp; Power Utilization System</h3>
+          <p class="project-desc">
+            An intelligent classroom system that uses automation and AI concepts to monitor classroom activity and optimize electricity usage efficiently.
+          </p>
+          <div class="project-features">
+            <span><i class="fas fa-check-circle"></i> Smart power control</span>
+            <span><i class="fas fa-check-circle"></i> Energy efficient automation</span>
+            <span><i class="fas fa-check-circle"></i> Classroom monitoring system</span>
+          </div>
+          <div class="project-tech">
+            <span>AI Concepts</span>
+            <span>Sensors</span>
+            <span>Automation</span>
+          </div>
+        </div>
+        <!-- Project 2 -->
+        <div class="project-card glass-card reveal">
+          <div class="project-header">
+            <div class="project-icon"><i class="fas fa-water"></i></div>
+            <div class="project-links">
+              <a href="#" title="View Code"><i class="fab fa-github"></i></a>
+              <a href="#" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <h3 class="project-title">Water Quality Monitoring System</h3>
+          <p class="project-desc">
+            A monitoring system designed to analyze water parameters such as pH level, turbidity, and environmental indicators to ensure safe water quality.
+          </p>
+          <div class="project-features">
+            <span><i class="fas fa-check-circle"></i> Real-time water analysis</span>
+            <span><i class="fas fa-check-circle"></i> Sensor-based monitoring</span>
+            <span><i class="fas fa-check-circle"></i> Environmental data tracking</span>
+          </div>
+          <div class="project-tech">
+            <span>IoT Sensors</span>
+            <span>Embedded Systems</span>
+            <span>Data Monitoring</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACHIEVEMENTS SECTION ===== -->
+  <section class="section" id="achievements">
+    <div class="container">
+      <h2 class="section-title reveal">
+        <span class="section-num">05.</span> Achievements
+      </h2>
+      <div class="achievements-content reveal">
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon"><i class="fas fa-trophy"></i></div>
+          <h3>Hackathons &amp; Workshops</h3>
+          <p>Participated in hackathons and technical workshops at major engineering colleges:</p>
+          <ul class="achievement-list">
+            <li><i class="fas fa-award"></i> PSG College of Technology</li>
+            <li><i class="fas fa-award"></i> Kumaraguru College of Technology</li>
+            <li><i class="fas fa-award"></i> KPR Institute of Engineering and Technology</li>
+          </ul>
+        </div>
+        <div class="achievement-card glass-card">
+          <div class="achievement-icon"><i class="fas fa-users"></i></div>
+          <h3>Community &amp; Innovation</h3>
+          <p>Actively involved in innovation events, technology communities, and learning programs across Tamil Nadu's engineering ecosystem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CURRENT FOCUS SECTION ===== -->
+  <section class="section" id="focus">
+    <div class="container">
+      <h2 class="section-title reveal">
+        <span class="section-num">06.</span> Current Focus
+      </h2>
+      <div class="focus-grid reveal">
+        <div class="focus-item glass-card">
+          <div class="focus-icon"><i class="fas fa-robot"></i></div>
+          <span>Artificial Intelligence</span>
+        </div>
+        <div class="focus-item glass-card">
+          <div class="focus-icon"><i class="fas fa-chart-bar"></i></div>
+          <span>Algorithmic Trading</span>
+        </div>
+        <div class="focus-item glass-card">
+          <div class="focus-icon"><i class="fas fa-laptop-code"></i></div>
+          <span>Advanced Web Development</span>
+        </div>
+        <div class="focus-item glass-card">
+          <div class="focus-icon"><i class="fas fa-rocket"></i></div>
+          <span>Startup Building</span>
+        </div>
+        <div class="focus-item glass-card">
+          <div class="focus-icon"><i class="fas fa-chart-line"></i></div>
+          <span>Financial Market Analysis</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISION SECTION ===== -->
+  <section class="section" id="vision">
+    <div class="container">
+      <h2 class="section-title reveal">
+        <span class="section-num">07.</span> Vision
+      </h2>
+      <div class="vision-content reveal">
+        <div class="vision-card glass-card">
+          <p class="vision-text">
+            My long-term vision is to build technology companies that combine
+            <span class="gradient-text">Artificial Intelligence</span>,
+            <span class="gradient-text">Finance</span>, and
+            <span class="gradient-text">Automation Systems</span>.
+          </p>
+          <div class="vision-goals">
+            <div class="vision-goal">
+              <div class="vision-goal-icon"><i class="fas fa-brain"></i></div>
+              <span>AI Founder</span>
+            </div>
+            <div class="vision-goal">
+              <div class="vision-goal-icon"><i class="fas fa-rocket"></i></div>
+              <span>Technology Entrepreneur</span>
+            </div>
+            <div class="vision-goal">
+              <div class="vision-goal-icon"><i class="fas fa-chart-line"></i></div>
+              <span>Professional Trader</span>
+            </div>
+            <div class="vision-goal">
+              <div class="vision-goal-icon"><i class="fas fa-code"></i></div>
+              <span>Software Developer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GITHUB ACTIVITY SECTION ===== -->
+  <section class="section" id="github">
+    <div class="container">
+      <h2 class="section-title reveal">
+        <span class="section-num">08.</span> GitHub Activity
+      </h2>
+      <div class="github-content reveal">
+        <div class="github-stats glass-card">
+          <div class="github-profile-header">
+            <img src="https://github.com/krishnakumarpalanikumar-dev.png" alt="Krishna Kumar P V" class="github-avatar" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%230a0a07%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2255%22 text-anchor=%22middle%22 fill=%22%23c9a84c%22 font-size=%2240%22>KK</text></svg>'" />
+            <div>
+              <h3>krishnakumarpalanikumar-dev</h3>
+              <a href="https://github.com/krishnakumarpalanikumar-dev" target="_blank" class="github-link">
+                <i class="fab fa-github"></i> View Profile
+              </a>
+            </div>
+          </div>
+          <div class="github-graph">
+            <img src="https://ghchart.rshah.org/c9a84c/krishnakumarpalanikumar-dev" alt="GitHub Contribution Graph" class="contribution-graph" />
+          </div>
+          <div class="github-stat-cards">
+            <img src="https://github-readme-stats.vercel.app/api?username=krishnakumarpalanikumar-dev&show_icons=true&theme=radical&bg_color=0a0a07&border_color=1a1810&title_color=c9a84c&icon_color=8b2d2d&text_color=a89f8a" alt="GitHub Stats" class="github-stat-img" />
+            <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=krishnakumarpalanikumar-dev&layout=compact&theme=radical&bg_color=0a0a07&border_color=1a1810&title_color=c9a84c&text_color=a89f8a" alt="Top Languages" class="github-stat-img" />
+          </div>
+          <div class="github-streak">
+            <img src="https://github-readme-streak-stats.herokuapp.com/?user=krishnakumarpalanikumar-dev&theme=radical&background=0a0a07&border=1a1810&ring=c9a84c&fire=8b2d2d&currStreakLabel=c9a84c" alt="GitHub Streak" class="github-stat-img streak-img" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUOTE SECTION ===== -->
+  <section class="section section-quote" id="quote">
+    <div class="container">
+      <div class="quote-content reveal">
+        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+        <blockquote class="quote-text">
+          "Technology and finance will shape the future, and I aim to build at their intersection."
+        </blockquote>
+        <span class="quote-author">— Krishna Kumar P V</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title reveal">
+        <span class="section-num">09.</span> Get In Touch
+      </h2>
+      <div class="contact-content reveal">
+        <p class="contact-desc">
+          I'm always open to discussing new projects, creative ideas, or opportunities to be part of something amazing.
+        </p>
+        <div class="contact-cards">
+          <a href="mailto:krishnakumarpalanikumar@gmail.com" class="contact-card glass-card">
+            <i class="fas fa-envelope"></i>
+            <span class="contact-label">Email</span>
+            <span class="contact-value">krishnakumarpalanikumar@gmail.com</span>
+          </a>
+          <a href="https://github.com/krishnakumarpalanikumar-dev" target="_blank" class="contact-card glass-card">
+            <i class="fab fa-github"></i>
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">krishnakumarpalanikumar-dev</span>
+          </a>
+        </div>
+        <div class="contact-buttons">
+          <a href="mailto:krishnakumarpalanikumar@gmail.com" class="btn btn-primary glow-btn">
+            <i class="fas fa-paper-plane"></i> Send a Message
+          </a>
+          <a href="#" class="btn btn-secondary">
+            <i class="fas fa-download"></i> Download Resume
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">Krishna Kumar <span class="accent">P V</span></div>
+        <div class="footer-links">
+          <a href="https://github.com/krishnakumarpalanikumar-dev" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="mailto:krishnakumarpalanikumar@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p class="footer-copy">
+          &copy; 2026 Krishna Kumar P V &mdash; Building the future with AI and technology.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
